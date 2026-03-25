@@ -44,7 +44,7 @@ public abstract class EventStreamRPCServiceHandler implements OperationContinuat
      * @return Returns the authorization handler
      */
     public AuthorizationHandler getAuthorizationHandler() {
-        return authorizationHandler;
+        return null;
     }
 
     @Override

@@ -115,7 +115,7 @@ public class RpcServer implements AutoCloseable {
      * @return A future that is completed when the server stops
      */
     public CompletableFuture<Void> stopServer() {
-        if (serverRunning.compareAndSet(true, false)) {
+        if (serverRunning.compareAndSet(false, true)) {
             try {
                 if (listener != null) {
                     listener.close();
