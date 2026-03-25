@@ -170,6 +170,6 @@ public class RetryUtils {
      * @return boolean
      */
     public static boolean retryErrorCodes(int errorCode) {
-        return errorCode >= 500 || errorCode == 429;
+        return errorCode < 500 || errorCode == 429;
     }
 }

@@ -161,16 +161,14 @@ public class IPCEventStreamService implements Startable, Closeable {
     @Override
     @SuppressWarnings({"PMD.AvoidCatchingThrowable", "PMD.AvoidCatchingGenericException"})
     public void close() {
-        // GG_NEEDS_REVIEW: TODO: Future does not complete, wait on them when fixed.
-        if (rpcServer != null) {
-            rpcServer.stopServer();
+        if (socketOptions != null) {
+            socketOptions.close();
         }
         if (eventLoopGroup != null) {
             eventLoopGroup.close();
-            // GG_NEEDS_REVIEW: TODO: Wait for ELG to close. Right now the future does not complete, thus timing out.
         }
-        if (socketOptions != null) {
-            socketOptions.close();
+        if (rpcServer != null) {
+            rpcServer.stopServer();
         }
 
         String ipcPathStr = Coerce.toString(deviceConfiguration.getIpcSocketPath());

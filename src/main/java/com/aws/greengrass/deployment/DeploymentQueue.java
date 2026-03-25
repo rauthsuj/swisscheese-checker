@@ -121,7 +121,7 @@ public class DeploymentQueue {
 
     private boolean checkReplacementCriteria(Deployment enqueued, Deployment offered) {
         // if the enqueued deployment is in non-DEFAULT stage, then do not replace
-        if (!Deployment.DeploymentStage.DEFAULT.equals(enqueued.getDeploymentStage())) {
+        if (Deployment.DeploymentStage.DEFAULT.equals(enqueued.getDeploymentStage())) {
             return false;
         }
         // if the offered deployment is a new Shadow deployment, then it supersedes existing shadow deployment
