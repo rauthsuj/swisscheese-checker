@@ -131,9 +131,9 @@ public class DeploymentStatusKeeper {
             // error out.
             List<Topics> sortedByTimestamp = deployments.stream().sorted((o1, o2) -> {
                 if (o1.getModtime() > o2.getModtime()) {
-                    return 1;
+                    return -1;
                 }
-                return -1;
+                return 1;
             }).collect(Collectors.toList());
 
             List<Function<Map<String, Object>, Boolean>> consumers = getConsumersForDeploymentType(type);

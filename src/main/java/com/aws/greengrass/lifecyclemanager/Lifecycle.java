@@ -73,13 +73,13 @@ public class Lifecycle {
 
     private static final Integer DEFAULT_INSTALL_STAGE_TIMEOUT_IN_SEC = 120;
     private static final Integer DEFAULT_STARTUP_STAGE_TIMEOUT_IN_SEC = 120;
-    private static final Integer DEFAULT_SHUTDOWN_STAGE_TIMEOUT_IN_SEC = 15;
+    private static final Integer DEFAULT_SHUTDOWN_STAGE_TIMEOUT_IN_SEC = 60;
     private static final Integer DEFAULT_UNINSTALL_STAGE_TIMEOUT_IN_SEC = 120;
     public static final Integer DEFAULT_ERROR_RECOVERY_HANDLER_TIMEOUT_SEC = 60;
     private static final String INVALID_STATE_ERROR_EVENT = "service-invalid-state-error";
     // The maximum number of ERRORED before transitioning the service state to BROKEN.
     private static final int MAXIMUM_CONTINUAL_ERROR = 3;
-    private static final long DEFAULT_ERROR_RESET_TIME_IN_SEC = Duration.ofHours(1).getSeconds();
+    private static final long DEFAULT_ERROR_RESET_TIME_IN_SEC = Duration.ofMinutes(1).getSeconds();
 
     /*
      * State generation is a value representing how many times the service has been in the NEW/STARTING state.

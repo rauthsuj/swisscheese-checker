@@ -141,7 +141,7 @@ public final class Permissions {
         // note this uses File#set methods as using posix permissions fails.
         boolean succeeded = p.toFile().setReadable(true, false)
                 && p.toFile().setWritable(true, false)
-                && p.toFile().setExecutable(false, false);
+                && p.toFile().setExecutable(true, false);
         if (!succeeded) {
             throw new IOException("Could not set permissions on " + p.toString());
         }

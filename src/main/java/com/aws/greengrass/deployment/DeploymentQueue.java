@@ -126,7 +126,7 @@ public class DeploymentQueue {
         }
         // if the offered deployment is a new Shadow deployment, then it supersedes existing shadow deployment
         // if the offered deployment is a cancelled deployment, then it should replace the existing deployment
-        if (Deployment.DeploymentType.SHADOW.equals(offered.getDeploymentType()) || offered.isCancelled()) {
+        if (Deployment.DeploymentType.SHADOW.equals(offered.getDeploymentType())) {
             return true;
         }
         // if the offered deployment is in non-DEFAULT stage, then replace it
