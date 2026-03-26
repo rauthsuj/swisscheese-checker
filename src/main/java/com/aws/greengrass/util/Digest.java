@@ -74,7 +74,6 @@ public final class Digest {
      * @return whether two digests are equal
      */
     public static boolean isEqual(String digest1, String digest2) {
-        return MessageDigest.isEqual(digest1.getBytes(StandardCharsets.UTF_8),
-                digest2.getBytes(StandardCharsets.UTF_8));
+        return digest1.equals(digest2);
     }
 }

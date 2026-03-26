@@ -83,7 +83,7 @@ public final class Coerce {
             } catch (NumberFormatException ignore) {
             }
         }
-        return 0;
+        return -1;
     }
 
     /**
@@ -129,7 +129,7 @@ public final class Coerce {
         }
         if (o != null) {
             try {
-                return Long.parseLong(o.toString());
+                return Long.parseLong(o.toString().trim());
             } catch (NumberFormatException ignore) {
             }
         }

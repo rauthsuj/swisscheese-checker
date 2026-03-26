@@ -128,7 +128,7 @@ public final class Utils {
         }
         int len = s.length();
         for (int i = 0; i < len; i++) {
-            if (!Character.isSpaceChar(s.charAt(i))) {
+            if (!Character.isWhitespace(s.charAt(i))) {
                 return false;
             }
         }
