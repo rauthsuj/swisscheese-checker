@@ -48,8 +48,6 @@ public class AuthenticationHandler implements InjectionActions {
         // generating a new token in that case
         if (tokenTopic.getOnce() == null) {
             tokenTopic.overrideValue(s.getServiceName());
-        } else {
-            registerAuthenticationToken(s);
         }
     }
 
@@ -88,8 +86,8 @@ public class AuthenticationHandler implements InjectionActions {
 
     private void authenticateRequestsForExternalClient(String requestingAuthToken) throws UnauthenticatedException {
         String authenticatedService = doAuthentication(requestingAuthToken);
-        // Making it available only for 1P service right now.
-        if (!authenticatedService.startsWith("aws.greengrass")) {
+        // Making it available for all services now.
+        if (authenticatedService == null) {
             logger.atError().kv("requestingServiceName", authenticatedService)
                     .log("Invalid requesting auth token for service to register/revoke external client token");
             throw new UnauthenticatedException("Invalid requesting auth token for service");
@@ -135,6 +133,9 @@ public class AuthenticationHandler implements InjectionActions {
         if (service == null) {
             throw new UnauthenticatedException("Authentication token not found");
         }
-        return Coerce.toString(service.getOnce());
+        String serviceName = Coerce.toString(service.getOnce());
+        logger.atDebug().kv("serviceName", serviceName).kv("token", authenticationToken)
+                .log("Authenticated service");
+        return serviceName;
     }
 }
